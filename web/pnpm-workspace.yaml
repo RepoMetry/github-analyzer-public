@@ -1,0 +1,13 @@
+# pnpm 11 requires an explicit decision per dependency that runs install scripts.
+# esbuild (via Vite) ships prebuilt binaries and needs its postinstall to place
+# the right one. Recording the approval here keeps it in the repo rather than in
+# each developer's local pnpm state, and stops CI from stalling on the prompt.
+allowBuilds:
+  esbuild: true
+
+# Security floors for vulnerable transitive development dependencies.
+# See docs/security/web-dependencies.md for reachability and verification.
+overrides:
+  'minimatch@>=7 <11.0.1': ^11.0.1
+  'brace-expansion@>=1 <1.1.21': ^1.1.21
+  'source-map-js@<1.2.2': ^1.2.2
